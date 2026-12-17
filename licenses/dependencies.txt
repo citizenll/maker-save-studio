@@ -1,0 +1,234 @@
+accesskit v0.25.2  |  MIT OR Apache-2.0
+accesskit_consumer v0.39.3  |  MIT OR Apache-2.0
+accesskit_windows v0.35.3  |  MIT OR Apache-2.0
+adler2 v2.0.1  |  0BSD OR MIT OR Apache-2.0
+anyhow v1.0.105  |  MIT OR Apache-2.0
+arrayref v0.3.9  |  BSD-2-Clause
+arrayvec v0.7.9  |  MIT OR Apache-2.0
+async-channel v2.5.0  |  Apache-2.0 OR MIT
+async-task v4.8.0  |  Apache-2.0 OR MIT
+backtrace v0.3.77  |  MIT OR Apache-2.0
+base64 v0.23.1  |  MIT OR Apache-2.0
+base64ct v1.8.3  |  Apache-2.0 OR MIT
+bitflags v2.13.2  |  MIT OR Apache-2.0
+bytemuck v1.25.2  |  Zlib OR Apache-2.0 OR MIT
+bytemuck_derive v1.12.1  |  Zlib OR Apache-2.0 OR MIT
+byteorder v1.5.1  |  Unlicense OR MIT
+bytes v1.12.2  |  MIT
+cfg-if v1.0.5  |  MIT OR Apache-2.0
+concurrent-queue v2.5.0  |  Apache-2.0 OR MIT
+convert_case v0.10.0  |  MIT
+crc32fast v1.5.6  |  MIT OR Apache-2.0
+crossbeam-deque v0.8.8  |  MIT OR Apache-2.0
+crossbeam-epoch v0.9.21  |  MIT OR Apache-2.0
+crossbeam-utils v0.8.23  |  MIT OR Apache-2.0
+data-url v0.3.2  |  MIT OR Apache-2.0
+der v0.8.3  |  Apache-2.0 OR MIT
+derive_more v2.1.1  |  MIT
+derive_more-impl v2.1.1  |  MIT
+displaydoc v0.2.7  |  MIT OR Apache-2.0
+dunce v1.0.5  |  CC0-1.0 OR MIT-0 OR Apache-2.0
+dyn-clone v1.0.20  |  MIT OR Apache-2.0
+either v1.19.0  |  MIT OR Apache-2.0
+enumn v0.1.14  |  MIT OR Apache-2.0
+equivalent v1.0.3  |  Apache-2.0 OR MIT
+etagere v0.3.1  |  MIT OR Apache-2.0
+euclid v0.22.14  |  MIT OR Apache-2.0
+event-listener v5.4.2  |  Apache-2.0 OR MIT
+event-listener-strategy v0.5.4  |  Apache-2.0 OR MIT
+fdeflate v0.3.7  |  MIT OR Apache-2.0
+fearless_simd v1.3.0  |  Apache-2.0 OR MIT
+filtra v0.1.1  |  Apache-2.0 OR MIT
+filtra_core v0.1.1  |  Apache-2.0 OR MIT
+filtra_kernels v0.1.1  |  Apache-2.0 OR MIT
+filtra_types v0.1.1  |  Apache-2.0 OR MIT
+flate2 v1.1.11  |  MIT OR Apache-2.0
+float-cmp v0.9.0  |  MIT
+flume v0.12.0  |  Apache-2.0/MIT
+foldhash v0.2.0  |  Zlib
+font-types v0.12.7  |  MIT OR Apache-2.0
+form_urlencoded v1.2.3  |  MIT OR Apache-2.0
+futures v0.3.34  |  MIT OR Apache-2.0
+futures-channel v0.3.34  |  MIT OR Apache-2.0
+futures-core v0.3.34  |  MIT OR Apache-2.0
+futures-executor v0.3.34  |  MIT OR Apache-2.0
+futures-io v0.3.34  |  MIT OR Apache-2.0
+futures-macro v0.3.34  |  MIT OR Apache-2.0
+futures-sink v0.3.34  |  MIT OR Apache-2.0
+futures-task v0.3.34  |  MIT OR Apache-2.0
+futures-util v0.3.34  |  MIT OR Apache-2.0
+getrandom v0.3.4  |  MIT OR Apache-2.0
+getrandom v0.4.4  |  MIT OR Apache-2.0
+gpui v0.3.0  |  Apache-2.0
+gpui-macros v0.3.0  |  Apache-2.0
+gpui_derive_refineable v0.3.0  |  Apache-2.0
+gpui_http_client v0.3.0  |  Apache-2.0
+gpui_platform v0.3.0  |  Apache-2.0
+gpui_platform_windows v0.3.0  |  Apache-2.0
+gpui_refineable v0.3.0  |  Apache-2.0
+gpui_renderer_d3d11 v0.3.0  |  Apache-2.0
+gpui_scheduler v0.3.0  |  Apache-2.0
+gpui_shared_string v0.3.0  |  Apache-2.0
+gpui_sum_tree v0.3.0  |  Apache-2.0
+gpui_util v0.3.0  |  Apache-2.0
+harfrust v0.16.2  |  MIT
+hash32 v0.3.1  |  MIT OR Apache-2.0
+hashbrown v0.17.2  |  MIT OR Apache-2.0
+heapless v0.9.4  |  MIT OR Apache-2.0
+heck v0.5.0  |  MIT OR Apache-2.0
+http v1.6.0  |  MIT OR Apache-2.0
+http-body v1.1.0  |  MIT
+httparse v1.10.1  |  MIT OR Apache-2.0
+icu_collections v2.4.0  |  Unicode-3.0
+icu_locale_core v2.4.0  |  Unicode-3.0
+icu_locale_fallback v2.4.0  |  Unicode-3.0
+icu_locale_fallback_data v2.4.0  |  Unicode-3.0
+icu_normalizer v2.4.0  |  Unicode-3.0
+icu_normalizer_data v2.4.0  |  Unicode-3.0
+icu_properties v2.4.0  |  Unicode-3.0
+icu_properties_data v2.4.0  |  Unicode-3.0
+icu_provider v2.4.0  |  Unicode-3.0
+icu_segmenter v2.4.0  |  Unicode-3.0
+icu_segmenter_data v2.4.0  |  Unicode-3.0
+idna v1.1.0  |  MIT OR Apache-2.0
+idna_adapter v1.2.2  |  Apache-2.0 OR MIT
+imagesize v0.15.0  |  MIT
+indexmap v2.14.2  |  Apache-2.0 OR MIT
+inventory v0.3.25  |  MIT OR Apache-2.0
+itertools v0.14.0  |  MIT OR Apache-2.0
+itoa v1.0.19  |  MIT OR Apache-2.0
+jiff v0.2.46  |  Unlicense OR MIT
+jiff v1.1.1  |  Unlicense OR MIT
+jiff-core v0.1.8  |  Unlicense OR MIT
+jiff-core v1.1.1  |  Unlicense OR MIT
+jiff-tzdb v0.1.10  |  Unlicense OR MIT
+jiff-tzdb v1.0.0  |  Unlicense OR MIT
+jiff-tzdb-platform v0.1.3  |  Unlicense OR MIT
+jiff-tzdb-platform v1.0.0  |  Unlicense OR MIT
+kurbo v0.13.1  |  Apache-2.0 OR MIT
+libm v0.2.16  |  MIT
+litemap v0.8.3  |  Unicode-3.0
+lock_api v0.4.14  |  MIT OR Apache-2.0
+log v0.4.35  |  MIT OR Apache-2.0
+lyon_geom v1.0.20  |  MIT OR Apache-2.0
+lyon_path v1.0.19  |  MIT OR Apache-2.0
+memchr v2.8.4  |  Unlicense OR MIT
+miniz_oxide v0.8.9  |  MIT OR Zlib OR Apache-2.0
+miniz_oxide v0.9.1  |  MIT OR Zlib OR Apache-2.0
+native-tls v0.2.18  |  MIT OR Apache-2.0
+num-traits v0.2.19  |  MIT OR Apache-2.0
+num_cpus v1.17.0  |  MIT OR Apache-2.0
+once_cell v1.21.4  |  MIT OR Apache-2.0
+parking v2.2.1  |  Apache-2.0 OR MIT
+parking_lot v0.12.5  |  MIT OR Apache-2.0
+parking_lot_core v0.9.12  |  MIT OR Apache-2.0
+pem-rfc7468 v1.0.0  |  Apache-2.0 OR MIT
+percent-encoding v2.3.2  |  MIT OR Apache-2.0
+pico-args v0.5.0  |  MIT
+pin-project v1.2.0  |  Apache-2.0 OR MIT
+pin-project-internal v1.2.0  |  Apache-2.0 OR MIT
+pin-project-lite v0.2.19  |  Apache-2.0 OR MIT
+png v0.18.1  |  MIT OR Apache-2.0
+pollster v1.0.3  |  MIT OR Apache-2.0
+polycool v0.4.0  |  MIT OR Apache-2.0
+potential_utf v0.1.6  |  Unicode-3.0
+ppv-lite86 v0.2.21  |  MIT OR Apache-2.0
+proc-macro2 v1.0.107  |  MIT OR Apache-2.0
+profiling v1.0.18  |  MIT OR Apache-2.0
+profiling-procmacros v1.0.18  |  MIT OR Apache-2.0
+quote v1.0.47  |  MIT OR Apache-2.0
+rand v0.9.5  |  MIT OR Apache-2.0
+rand_chacha v0.9.0  |  MIT OR Apache-2.0
+rand_core v0.9.5  |  MIT OR Apache-2.0
+raw-window-handle v0.6.2  |  MIT OR Apache-2.0 OR Zlib
+rayon v1.12.0  |  MIT OR Apache-2.0
+rayon-core v1.13.0  |  MIT OR Apache-2.0
+read-fonts v0.47.0  |  MIT OR Apache-2.0
+ref-cast v1.0.27  |  MIT OR Apache-2.0
+ref-cast-impl v1.0.27  |  MIT OR Apache-2.0
+resvg v0.51.0  |  Apache-2.0 OR MIT
+rgb v0.8.53  |  MIT
+roxmltree v0.21.2  |  MIT OR Apache-2.0
+rustc-demangle v0.1.28  |  MIT/Apache-2.0
+rustc-hash v2.1.4  |  Apache-2.0 OR MIT
+rustls-pki-types v1.16.0  |  MIT OR Apache-2.0
+ryu v1.0.23  |  Apache-2.0 OR BSL-1.0
+schannel v0.1.31  |  MIT
+schemars v1.2.3  |  MIT
+schemars_derive v1.2.3  |  MIT
+scopeguard v1.2.0  |  MIT OR Apache-2.0
+seahash v4.1.0  |  MIT
+serde v1.0.230  |  MIT OR Apache-2.0
+serde_core v1.0.230  |  MIT OR Apache-2.0
+serde_derive v1.0.230  |  MIT OR Apache-2.0
+serde_derive_internals v0.30.0  |  MIT OR Apache-2.0
+serde_json v1.0.157  |  MIT OR Apache-2.0
+serde_urlencoded v0.7.1  |  MIT/Apache-2.0
+sha1_smol v1.0.1  |  BSD-3-Clause
+simd-adler32 v0.3.10  |  MIT
+simplecss v0.2.2  |  Apache-2.0 OR MIT
+siphasher v1.0.4  |  MIT OR Apache-2.0
+skrifa v0.50.0  |  MIT OR Apache-2.0
+slab v0.4.12  |  MIT
+slotmap v1.1.1  |  Zlib
+smallvec v1.16.6  |  MIT OR Apache-2.0
+smol_str v0.3.7  |  MIT OR Apache-2.0
+spin v0.10.1  |  MIT
+spin v0.9.9  |  MIT
+stable_deref_trait v1.2.1  |  MIT OR Apache-2.0
+static_assertions v1.1.0  |  MIT OR Apache-2.0
+strict-num v0.1.1  |  MIT
+strum v0.28.0  |  MIT
+strum_macros v0.28.0  |  MIT
+svgtypes v0.16.2  |  Apache-2.0 OR MIT
+syn v2.0.119  |  MIT OR Apache-2.0
+syn v3.0.10  |  MIT OR Apache-2.0
+synstructure v0.14.0  |  MIT
+taffy v0.16.1  |  MIT
+thiserror v2.0.21  |  MIT OR Apache-2.0
+thiserror-impl v2.0.21  |  MIT OR Apache-2.0
+tiny-skia v0.12.0  |  BSD-3-Clause
+tiny-skia-path v0.12.0  |  BSD-3-Clause
+tinystr v0.8.5  |  Unicode-3.0
+unicode-bidi v0.3.18  |  MIT OR Apache-2.0
+unicode-ident v1.0.27  |  (MIT OR Apache-2.0) AND Unicode-3.0
+unicode-script v0.5.9  |  MIT OR Apache-2.0
+unicode-segmentation v1.14.0  |  MIT OR Apache-2.0
+unicode-vo v0.1.0  |  MIT/Apache-2.0
+ureq v3.6.0  |  MIT OR Apache-2.0
+ureq-proto v0.7.2  |  MIT OR Apache-2.0
+url v2.5.9  |  MIT OR Apache-2.0
+usvg v0.51.0  |  Apache-2.0 OR MIT
+utf8-zero v0.8.1  |  MIT OR Apache-2.0
+utf8_iter v1.1.0  |  Apache-2.0 OR MIT
+utf_types v1.0.0  |  Apache-2.0 OR MIT
+uuid v1.29.3  |  Apache-2.0 OR MIT
+waker-fn v1.2.0  |  Apache-2.0 OR MIT
+web-time v1.1.0  |  MIT OR Apache-2.0
+webpki-root-certs v1.0.12  |  CDLA-Permissive-2.0
+which v8.0.7  |  MIT
+windows v0.62.2  |  MIT OR Apache-2.0
+windows-collections v0.3.2  |  MIT OR Apache-2.0
+windows-core v0.62.2  |  MIT OR Apache-2.0
+windows-future v0.3.2  |  MIT OR Apache-2.0
+windows-implement v0.60.2  |  MIT OR Apache-2.0
+windows-interface v0.59.3  |  MIT OR Apache-2.0
+windows-link v0.2.1  |  MIT OR Apache-2.0
+windows-numerics v0.3.1  |  MIT OR Apache-2.0
+windows-registry v0.6.1  |  MIT OR Apache-2.0
+windows-result v0.4.1  |  MIT OR Apache-2.0
+windows-strings v0.5.1  |  MIT OR Apache-2.0
+windows-sys v0.61.2  |  MIT OR Apache-2.0
+windows-threading v0.2.1  |  MIT OR Apache-2.0
+writeable v0.6.4  |  Unicode-3.0
+xmlwriter v0.1.0  |  MIT
+yoke v0.8.4  |  Unicode-3.0
+yoke-derive v0.8.4  |  Unicode-3.0
+zerocopy v0.8.66  |  BSD-2-Clause OR Apache-2.0 OR MIT
+zerofrom v0.1.8  |  Unicode-3.0
+zerofrom-derive v0.1.8  |  Unicode-3.0
+zeroize v1.9.2  |  Apache-2.0 OR MIT
+zerotrie v0.2.5  |  Unicode-3.0
+zerovec v0.11.9  |  Unicode-3.0
+zerovec-derive v0.11.7  |  Unicode-3.0
+zmij v1.0.23  |  MIT

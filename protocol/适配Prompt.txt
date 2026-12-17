@@ -1,0 +1,117 @@
+请给当前 TapTap Maker 游戏制作 Maker Save Studio v0.4 的存档适配文件。请直接完成项目检查、生成和离线验证，不要只给方案。目标是让运营人员输入 UID 后能读懂这个游戏的真实进度，并安全地另存本地副本。
+
+1. 从当前工作区识别目标游戏，遵守项目的 AGENTS.md。读取 maker/.maker-mcp/config.json 或 .maker-mcp/config.json 中的 project_id（UUID），读取同级 .project/project.json 核对项目短 ID、厂商和应用绑定。只读取必要的公开字段，不读取登录凭据。不要把短 ID、App ID、开发者 ID 或玩家 UID 当作 UUID。不要沿用其他游戏的 ID、Key 或业务数值。
+2. 以实际保存、读取、冲突处理、版本迁移和经济规则代码为依据。查明客户端 cliscore 存档 Key、正文类型、分块/轮换顺序、校验、时间单位、金额单位、资产边界和隐藏数据。如果缺乏证据，请明确指出缺失项，不猜测。不要访问真实玩家数据、联网写入、改游戏存档或修改任何游戏逻辑。只使用自制脱敏样例。
+3. TTM 工作区生成 source/save-studio.json，独立 Maker 项目生成根目录 save-studio.json。保留已有适配中的正确业务约束。UTF-8 纯 JSON，最多 256 KiB。不要把示例、测试数据或配置打进运行包。只交付适配文件及确有必要的离线测试。不要改动桌面程序。
+4. 文件协议为 version 2。顶层只用 version、project_id、title、codec、keys、history、bundle、jsonStrings、sample、ui。必填 version、project_id、title、codec、keys、sample、ui。keys 是完整实际 Key 的非空字符串数组，默认预填第一项，history 是独立备份候选。合计最多 64 项，Key 只允许 ASCII 字母数字和 .-_:，长度 1–196。普通 JSON 用 codec="json"。独立快照、轮换槽用 bundle=false（默认），不自动推断新旧。只有多个固定键缺一不可且共同构成一份 JSON 时，才设置 bundle=true，最多 12 个主键，不带 history，数据模型是以完整 Key 为属性名的对象。jsonStrings 可指定最多 12 个互不包含的 JSON Pointer，指出哪些字段内嵌 JSON 字符串；导入时解开，导出时还原。sample 必须是解码后的完整脱敏示例对象，能覆盖所有绑定和可编辑边界。若原格式带专用加密、签名、压缩、动态分块或额外交叉校验，不能假装是普通可写 JSON。仅对能确认的可读字段做只读视图，必要时用项目自己的离线转换程序生成展示用 JSON，列明未支持项。不要借用其他游戏的专用 codec。
+5. ui 使用 A2UI 1.0 的内联 createSurface 结构，选择本地目录 urn:maker-save-studio:1。仅一个表面。components 是扁平数组，每项含唯一 id 和 component。surfaceId 和组件 id 只用英文字母、数字、下划线、点或短横线，1–64 字符。入口必须是 id=root 的 Column 或 Card。children 只能引用 ID，有且仅有一个父级，无环，无孤立项，深度最多 8，组件最多 120 个。除所列字段外不添加额外样式、操作、URL、脚本或函数。value 一律写 {"@path":"/path/to/field"}，遵循 RFC 6901，数组从 0 开始，键名中的 ~ 和 / 分别转义成 ~0 和 ~1。
+6. 按游戏真实玩法设计中文界面。首行用 2–4 个 Metric 给出一眼能判断进度的指标。按业务分卡，尽可能利用有意义的明细、进度条或趋势图，避免机械罗列原始字段。不存在的业务不要捏造。
+- Column 和 Row 使用 children，Column 和 Card 最多 48 项，Row 最多 4 个紧凑叶子（Text/Metric/Progress/Field）。Card 使用 title 和 children。Text 使用 text 显示静态说明，最多 1200 字节。标题和标签最多 60 个字符，unit 最多 12 个字符。路径最多 240 字节、24 层。
+- Metric 使用 label、value、可选 unit 和 format。format 只能为 plain、count（整数）、cents（整数分转元）、percent（0–1 比例）、boolean 或 dateTime（Unix 秒，北京时间）。
+- Progress 使用 label、value、正数 max。BarChart 使用 label、value（数组）、y（每行中的数值路径）、可选 format 和 limit。Table 使用 label、value（数组）、columns（1–6 个 {label,path,format?}）。图表和表格取末尾 limit 条，默认 12，范围 1–50。没有可靠的时间序列时不要做图。
+- Field 才允许编辑。使用 label、value 和 kind，integer/number 必填 min 与 max，边界为 ±9007199254740991，string 必填 maxLength 1–256，boolean 不附带范围。输入按原始储存单位，标签注明单位。同一可编辑路径只出现一次。身份、UID、会话、随机种子、时间、去重、领取记录、交易、广告、付费、兑换和校验字段保持只读。有联动规则但工具无法同步校验的字段也保持只读。禁止使用额外 action 或自行写云。
+7. 离线核对路径、类型、边界、键名、空数组、重复 ID、缺失字段和一次合法及越界修改。若有可信发行包，可参考其中的 save-studio.schema.json，运行 CheckAdapter.exe <适配文件> [本地脱敏原始 JSON 文件]；没有校验器时请用离线脚本验证并明确未做客户端检查。最终汇报文件路径、实际 Key、支持的版本、展示及允许修改的字段、验证结果和剩余限制。提醒我在工具右上角「预览适配」选择生成的文件，核对后在左侧「添加游戏」选择这个项目的目录。已添加的游戏点击「重载适配」即可。请给出要选择的准确目录和生成的文件路径，用户无需手写 Key 或 JSON。
+以下是协议结构示例，必须替换为当前项目的实际信息。请勿把示例字段或身份复制到成品。
+{
+  "version": 2,
+  "project_id": "00000000-0000-4000-8000-000000000001",
+  "title": "示例",
+  "codec": "json",
+  "keys": [
+    "example.save"
+  ],
+  "sample": {
+    "player": {
+      "hp": 72
+    },
+    "log": [
+      {
+        "day": 1,
+        "total": 85
+      },
+      {
+        "day": 2,
+        "total": 93
+      }
+    ]
+  },
+  "ui": {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "save",
+      "catalogId": "urn:maker-save-studio:1",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "stats",
+            "hp",
+            "edit",
+            "trend",
+            "records"
+          ]
+        },
+        {
+          "id": "stats",
+          "component": "Metric",
+          "label": "生命值",
+          "value": {
+            "@path": "/player/hp"
+          },
+          "format": "count"
+        },
+        {
+          "id": "hp",
+          "component": "Progress",
+          "label": "剩余生命",
+          "value": {
+            "@path": "/player/hp"
+          },
+          "max": 100
+        },
+        {
+          "id": "edit",
+          "component": "Field",
+          "label": "当前生命",
+          "kind": "integer",
+          "min": 0,
+          "max": 100,
+          "value": {
+            "@path": "/player/hp"
+          }
+        },
+        {
+          "id": "trend",
+          "component": "BarChart",
+          "label": "战绩",
+          "value": {
+            "@path": "/log"
+          },
+          "y": "/total",
+          "format": "count",
+          "limit": 7
+        },
+        {
+          "id": "records",
+          "component": "Table",
+          "label": "日志",
+          "value": {
+            "@path": "/log"
+          },
+          "columns": [
+            {
+              "label": "天数",
+              "path": "/day"
+            },
+            {
+              "label": "成绩",
+              "path": "/total",
+              "format": "count"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

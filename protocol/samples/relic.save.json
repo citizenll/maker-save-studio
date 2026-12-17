@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "name": "艾芙",
+    "hp": 73,
+    "stage": "雾林遗迹",
+    "power": 3810
+  },
+  "bag": {
+    "items": "[{\"item\":\"铁剑\",\"quality\":\"精良\",\"amount\":1},{\"item\":\"药草\",\"quality\":\"普通\",\"amount\":20}]"
+  }
+}

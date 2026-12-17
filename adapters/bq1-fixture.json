@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "project_id": "00000000-0000-4000-8000-000000000001",
+  "title": "烧烤摊",
+  "codec": "bbq-bq1",
+  "keys": [
+    "bbq.j1.1",
+    "bbq.j1.2",
+    "bbq.j1.3",
+    "bbq.j1.4"
+  ],
+  "history": [
+    "bbq.h1.1",
+    "bbq.h1.2",
+    "bbq.h1.3",
+    "bbq.h1.4",
+    "bbq.h1.5",
+    "bbq.h1.6",
+    "bbq.h1.7"
+  ]
+}

@@ -1,0 +1,39 @@
+[package]
+name = "maker-save-studio"
+version = "0.4.0"
+license = "MIT"
+description = "A Windows desktop workbench for read-only Maker save queries and local editing"
+default-run = "maker-save-studio"
+edition = "2024"
+publish = false
+
+[dependencies]
+gpui = { git = "https://github.com/zed-industries/gpui.git", rev = "a56be14bf9e66e598f2f78c1d5f3ba053f69e65f", default-features = false }
+gpui_platform = { git = "https://github.com/zed-industries/gpui.git", rev = "a56be14bf9e66e598f2f78c1d5f3ba053f69e65f", default-features = false }
+anyhow = "1"
+serde = {version="1",features=["derive"]}
+serde_json = { version="1", features=["preserve_order","raw_value","arbitrary_precision"] }
+unicode-segmentation = "1"
+uuid = {version="1", features=["v4"]}
+ureq = {version="3", default-features=false, features=["native-tls"]}
+jiff = "0.2"
+
+windows-sys = {version="0.61.2", features=["Win32_Foundation","Win32_Security_Credentials"]}
+zeroize = "1.9"
+
+[build-dependencies]
+resvg = {version="0.51",default-features=false}
+
+[profile.dev]
+debug=0
+[profile.release]
+opt-level=1
+strip=true
+
+
+[features]
+visual-test=["gpui/test-support","gpui_platform/headless-renderer","gpui_platform/text-system"]
+[dev-dependencies]
+tempfile="3"
+png="0.18"
+

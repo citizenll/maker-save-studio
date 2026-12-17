@@ -1,0 +1,45 @@
+{
+  "player": {
+    "level": 9,
+    "coins": 8250,
+    "auto": true,
+    "xp": 730
+  },
+  "harvest": [
+    {
+      "day": 1,
+      "fruit": "蜜桃",
+      "yield": 42
+    },
+    {
+      "day": 2,
+      "fruit": "青提",
+      "yield": 83
+    },
+    {
+      "day": 3,
+      "fruit": "梨",
+      "yield": 68
+    },
+    {
+      "day": 4,
+      "fruit": "青提",
+      "yield": 97
+    },
+    {
+      "day": 5,
+      "fruit": "蜜桃",
+      "yield": 80
+    },
+    {
+      "day": 6,
+      "fruit": "蜜桃",
+      "yield": 114
+    },
+    {
+      "day": 7,
+      "fruit": "梨",
+      "yield": 125
+    }
+  ]
+}

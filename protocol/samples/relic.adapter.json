@@ -1,0 +1,172 @@
+{
+  "version": 2,
+  "project_id": "00000000-0000-4000-8000-000000000012",
+  "title": "示例 · 遗迹探险",
+  "codec": "json",
+  "keys": [
+    "hero",
+    "bag"
+  ],
+  "history": [],
+  "bundle": true,
+  "jsonStrings": [
+    "/bag/items"
+  ],
+  "sample": {
+    "hero": {
+      "name": "艾芙",
+      "hp": 73,
+      "stage": "雾林遗迹",
+      "power": 3810
+    },
+    "bag": {
+      "items": [
+        {
+          "item": "铁剑",
+          "quality": "精良",
+          "amount": 1
+        },
+        {
+          "item": "药草",
+          "quality": "普通",
+          "amount": 20
+        }
+      ]
+    }
+  },
+  "ui": {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "save",
+      "catalogId": "urn:maker-save-studio:1",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "stats",
+            "hp",
+            "bag",
+            "help"
+          ]
+        },
+        {
+          "id": "stats",
+          "component": "Row",
+          "children": [
+            "role",
+            "map",
+            "power"
+          ]
+        },
+        {
+          "id": "role",
+          "component": "Metric",
+          "label": "角色",
+          "value": {
+            "@path": "/hero/name"
+          },
+          "format": "plain",
+          "unit": ""
+        },
+        {
+          "id": "map",
+          "component": "Metric",
+          "label": "探索区域",
+          "value": {
+            "@path": "/hero/stage"
+          },
+          "format": "plain",
+          "unit": ""
+        },
+        {
+          "id": "power",
+          "component": "Metric",
+          "label": "战力",
+          "value": {
+            "@path": "/hero/power"
+          },
+          "format": "count",
+          "unit": ""
+        },
+        {
+          "id": "hp",
+          "component": "Card",
+          "title": "角色状态",
+          "children": [
+            "life",
+            "values"
+          ]
+        },
+        {
+          "id": "life",
+          "component": "Progress",
+          "label": "生命值",
+          "value": {
+            "@path": "/hero/hp"
+          },
+          "max": 100
+        },
+        {
+          "id": "values",
+          "component": "Row",
+          "children": [
+            "restore",
+            "name"
+          ]
+        },
+        {
+          "id": "restore",
+          "component": "Field",
+          "label": "当前生命",
+          "value": {
+            "@path": "/hero/hp"
+          },
+          "kind": "integer",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "name",
+          "component": "Field",
+          "label": "角色名",
+          "kind": "string",
+          "maxLength": 12,
+          "value": {
+            "@path": "/hero/name"
+          }
+        },
+        {
+          "id": "bag",
+          "component": "Table",
+          "label": "背包",
+          "value": {
+            "@path": "/bag/items"
+          },
+          "columns": [
+            {
+              "label": "道具",
+              "path": "/item",
+              "format": "plain"
+            },
+            {
+              "label": "品质",
+              "path": "/quality",
+              "format": "plain"
+            },
+            {
+              "label": "数量",
+              "path": "/amount",
+              "format": "count"
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "component": "Text",
+          "text": "此示例展示多 Key 组合与嵌套 JSON。背包明细为只读。"
+        }
+      ]
+    }
+  }
+}

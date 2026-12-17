@@ -1,0 +1,635 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:maker-save-studio:adapter:2",
+  "title": "Maker Save Studio v2",
+  "description": "离线结构检查。树引用、键组、路径、字节上限、示例数据和编辑边界请另用 CheckAdapter.exe 核实。",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 299
+    },
+    "codec": {
+      "enum": [
+        "json",
+        "bbq-bq1"
+      ]
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/key"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/key"
+      },
+      "minItems": 0,
+      "maxItems": 63,
+      "uniqueItems": true
+    },
+    "bundle": {
+      "type": "boolean",
+      "default": false
+    },
+    "jsonStrings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pointer"
+      },
+      "minItems": 0,
+      "maxItems": 12,
+      "uniqueItems": true
+    },
+    "sample": {
+      "type": "object"
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "createSurface": {
+          "type": "object",
+          "properties": {
+            "surfaceId": {
+              "$ref": "#/$defs/id"
+            },
+            "catalogId": {
+              "const": "urn:maker-save-studio:1"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/component"
+              },
+              "minItems": 1,
+              "maxItems": 120,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "surfaceId",
+            "catalogId",
+            "components"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "createSurface"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "project_id",
+    "title",
+    "codec",
+    "keys",
+    "sample",
+    "ui"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "bundle": {
+            "const": true
+          }
+        },
+        "required": [
+          "bundle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "codec": {
+            "const": "json"
+          },
+          "keys": {
+            "maxItems": 12
+          },
+          "history": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "codec": {
+            "const": "bbq-bq1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "keys": {
+            "const": [
+              "bbq.j1.1",
+              "bbq.j1.2",
+              "bbq.j1.3",
+              "bbq.j1.4"
+            ]
+          },
+          "history": {
+            "const": [
+              "bbq.h1.1",
+              "bbq.h1.2",
+              "bbq.h1.3",
+              "bbq.h1.4",
+              "bbq.h1.5",
+              "bbq.h1.6",
+              "bbq.h1.7"
+            ]
+          },
+          "jsonStrings": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "history"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "\\S"
+    },
+    "pointer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^/(?:[^~\\u0000-\\u001F]|~[01])*$"
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "@path": {
+          "$ref": "#/$defs/pointer"
+        }
+      },
+      "required": [
+        "@path"
+      ],
+      "additionalProperties": false
+    },
+    "format": {
+      "enum": [
+        "plain",
+        "count",
+        "cents",
+        "percent",
+        "boolean",
+        "dateTime"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 196,
+      "pattern": "^[a-zA-Z0-9._:-]+$"
+    },
+    "column": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "path": {
+          "$ref": "#/$defs/pointer"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        }
+      },
+      "required": [
+        "label",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Column"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 48,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "children"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Card"
+            },
+            "title": {
+              "$ref": "#/$defs/label"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 48,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "title",
+            "children"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Row"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 4,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "children"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1200
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Metric"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "format": {
+              "$ref": "#/$defs/format"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Progress"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Field"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "kind": {
+              "const": "integer"
+            },
+            "min": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "max": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "kind",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Field"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "kind": {
+              "const": "number"
+            },
+            "min": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "max": {
+              "type": "number",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "kind",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Field"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "kind": {
+              "const": "string"
+            },
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "kind",
+            "maxLength"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Field"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "kind": {
+              "const": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "Table"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/column"
+              },
+              "minItems": 1,
+              "maxItems": 6
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 12
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "columns"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "component": {
+              "const": "BarChart"
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "y": {
+              "$ref": "#/$defs/pointer"
+            },
+            "format": {
+              "enum": [
+                "plain",
+                "count",
+                "cents",
+                "percent",
+                "dateTime"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 12
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "label",
+            "value",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
